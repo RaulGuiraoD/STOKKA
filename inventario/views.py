@@ -32,7 +32,7 @@ from .models import Perfil, Producto, Usuario, HistorialMovimiento, Empresa, Mem
 from datetime import date, timedelta, datetime
 from django.conf import settings as django_settings
 from inventario.forms import validar_password_segura
-from .demo import crear_demo
+from .demo import DEMO_EMAIL, DEMO_PASSWORD, crear_demo
 
 User = get_user_model()
 
@@ -480,6 +480,17 @@ def login_view(request):
             messages.error(request, "Introduce tu correo y contraseña.")
             return render(request, 'registration/login.html')
 
+        # Usuario de prueba: es público, así que cada entrada recibe su propia empresa
+        if email_ingresado.lower() == DEMO_EMAIL:
+            if password_ingresado != DEMO_PASSWORD:
+                messages.error(request, "La contraseña introducida es incorrecta.")
+                return redirect('demo')
+            user, empresa = crear_demo()
+            login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+            request.session.set_expiry(0)
+            request.session['empresa_activa_id'] = empresa.id
+            return redirect('index')
+
         try:
             user_obj = User.objects.get(email=email_ingresado)
             # Primero comprobamos email verificado, antes de authenticate
@@ -512,22 +523,14 @@ def login_view(request):
     return render(request, 'registration/login.html')
 
 def demo_view(request):
-    """
-    Acceso de prueba, sin registro ni contraseña.
-    La empresa solo se crea por POST: el GET muestra una página que envía el
-    formulario sola, para que los buscadores no creen empresas al pasar.
-    """
+    """El mismo login, con el usuario de prueba ya escrito: solo hay que confirmar."""
     if request.user.is_authenticated:
         return redirect('seleccionar_empresa')
-
-    if request.method == 'POST':
-        usuario, empresa = crear_demo()
-        login(request, usuario, backend='django.contrib.auth.backends.ModelBackend')
-        request.session.set_expiry(0)
-        request.session['empresa_activa_id'] = empresa.id
-        return redirect('index')
-
-    return render(request, 'registration/demo.html')
+    return render(request, 'registration/login.html', {
+        'modo_demo':     True,
+        'demo_email':    DEMO_EMAIL,
+        'demo_password': DEMO_PASSWORD,
+    })
 
 
 def logout_view(request):

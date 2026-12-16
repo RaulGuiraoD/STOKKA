@@ -16,10 +16,10 @@ La aplicación implementa un flujo de seguridad estricto para garantizar la inte
 ---
 
 ### 🧪 Acceso de prueba
-En `/demo/` o con el botón **Entrar con datos de prueba** del login se entra sin registro, como dueño de una empresa inventada.
-* Cada visitante tiene su propia empresa, que se borra a las 24 horas (la limpieza se hace al entrar el siguiente visitante).
+En `/demo/` o con el botón **Probar la demo** del login aparece el inicio de sesión con el usuario de prueba ya escrito: `prueba@stokka.demo` / `prueba1234`.
+* Todos usan ese usuario, pero cada entrada crea su propia empresa inventada, que se borra a las 24 horas (la limpieza se hace al entrar el siguiente visitante).
 * Las acciones que salen de la demo están desactivadas: enviar correos, subir archivos, gestionar usuarios y borrar o desactivar la empresa.
-* Lo permitido se define en `DemoMiddleware` y los datos en `inventario/demo.py`.
+* Lo permitido se define en `DemoMiddleware`; el usuario y los datos, en `inventario/demo.py`.
 
 ## 🛠️ Funcionalidades Principales
 

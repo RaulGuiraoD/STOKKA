@@ -1,8 +1,9 @@
 # inventario/demo.py
 # ==============================================================================
 # ACCESO DE PRUEBA
-# Cada visitante recibe su propia empresa con datos inventados. Así puede
-# tocarlo todo sin ver ni estropear lo que hace otro visitante.
+# Todos entran con el mismo usuario y contraseña, que son públicos, pero cada
+# entrada recibe su propia empresa con datos inventados. Así cada visitante puede
+# tocarlo todo sin ver ni estropear lo que hace otro.
 # Las empresas de prueba se borran solas pasadas 24 horas.
 # ==============================================================================
 import random
@@ -14,6 +15,9 @@ from django.db import transaction
 from django.utils import timezone
 
 from .models import Empresa, HistorialMovimiento, Membresia, Perfil, Producto, Usuario
+
+DEMO_EMAIL    = 'prueba@stokka.demo'
+DEMO_PASSWORD = 'prueba1234'
 
 HORAS_DE_VIDA = 24
 MAX_DEMOS     = 50  # Tope para que nadie pueda llenar la base de datos
@@ -28,7 +32,7 @@ PRODUCTOS = [
 
 # (nombre, apellido, rol, es_fundador)  ·  el visitante entra como la primera
 EQUIPO = [
-    ('Lucía', 'Navarro', 'dueño', True),
+    ('Usuario Prueba', '', 'dueño', True),
     ('Marcos', 'Gil', 'admin', False),
     ('Nora', 'Lahoz', 'empleado', False),
 ]
@@ -75,7 +79,7 @@ def crear_demo():
             first_name=nombre,
             last_name=apellido,
             email_verificado=True,
-            password=make_password(None),   # Sin contraseña: solo se entra por el botón
+            password=make_password(None),   # Sin contraseña: solo se entra con DEMO_EMAIL
         )
         Perfil.objects.create(user=persona)
         Membresia.objects.create(usuario=persona, empresa=empresa, rol=rol, es_fundador=fundador)

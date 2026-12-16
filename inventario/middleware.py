@@ -52,7 +52,7 @@ class DemoMiddleware:
     Consultar (GET) está siempre permitido.
     """
     PERMITIDAS = {
-        'demo', 'logout', 'seleccionar_empresa',
+        'logout', 'seleccionar_empresa',
         'añadir_producto', 'editar_producto', 'eliminar_producto', 'eliminar_masivo',
         'aumentar_stock', 'disminuir_stock', 'registrar_historial_rapido',
         'pref_daltonismo', 'pref_iconos',

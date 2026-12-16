@@ -12,7 +12,7 @@ from .models import Empresa, HistorialMovimiento, Membresia, Producto, Usuario
 
 class DemoTests(TestCase):
     def entrar(self):
-        self.client.post(reverse('demo'))
+        self.client.post(reverse('login'), {'username': demo.DEMO_EMAIL, 'password': demo.DEMO_PASSWORD})
         return Empresa.objects.filter(es_demo=True).latest('id')
 
     def crear_empresa_real(self):
@@ -21,8 +21,16 @@ class DemoTests(TestCase):
         Membresia.objects.create(usuario=usuario, empresa=real, rol='dueño', es_fundador=True)
         return real, usuario
 
-    def test_el_get_no_crea_nada(self):
-        self.assertEqual(self.client.get(reverse('demo')).status_code, 200)
+    def test_la_demo_muestra_el_login_relleno(self):
+        respuesta = self.client.get(reverse('demo'))
+        self.assertContains(respuesta, f'value="{demo.DEMO_EMAIL}"')
+        self.assertContains(respuesta, f'value="{demo.DEMO_PASSWORD}"')
+        self.assertNotContains(self.client.get(reverse('login')), demo.DEMO_PASSWORD)
+        self.assertEqual(Empresa.objects.count(), 0)
+
+    def test_con_otra_contrasena_no_se_entra(self):
+        self.client.post(reverse('login'), {'username': demo.DEMO_EMAIL, 'password': 'otra'})
+        self.assertNotIn('_auth_user_id', self.client.session)
         self.assertEqual(Empresa.objects.count(), 0)
 
     def test_se_pueden_ver_todas_las_paginas(self):

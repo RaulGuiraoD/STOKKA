@@ -30,13 +30,22 @@
         </div>
     {% endif %}
 
-    <form method="POST">
+    {% if modo_demo %}
+    <div class="bg-white text-start small rounded-3 px-3 py-2 mb-3" style="color: var(--verde-stokka);">
+        <strong class="d-block mb-1">Usuario de prueba</strong>
+        Email: <strong>{{ demo_email }}</strong><br>
+        Contraseña: <strong>{{ demo_password }}</strong>
+        <span class="d-block mt-1">Ya está escrito: pulsa Confirmar. Los datos son inventados y se borran en 24 horas.</span>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'login' %}">
         {% csrf_token %}
         <div class="text-start mb-3">
             <label class="text-white small mb-1 d-block">Email</label>
             <input type="email" name="username" class="form-control border-0 rounded-2 py-2"
                    placeholder="user@gmail.com" style="background: var(--blanco);"
-                   value="{{ email_no_verificado|default:'' }}">
+                   value="{% if modo_demo %}{{ demo_email }}{% else %}{{ email_no_verificado|default:'' }}{% endif %}">
         </div>
 
         <div class="text-start mb-4">
@@ -44,7 +53,7 @@
             <div class="position-relative d-flex align-items-center">
                 <input type="password" name="password" id="id_password"
                        class="form-control border-0 rounded-2 py-2 pe-5 shadow-none"
-                       placeholder="********" style="background: var(--blanco);" required>
+                       placeholder="********" style="background: var(--blanco);" required{% if modo_demo %} value="{{ demo_password }}"{% endif %}>
                 <i class="fa-regular fa-eye position-absolute d-none stokka-eye-icon"
                    id="toggleIcon"
                    style="right: 15px; cursor: pointer; color: var(--verde-stokka); z-index: 10;"
@@ -68,14 +77,14 @@
         </a>
     </form>
 
+    {% if not modo_demo %}
     <!-- ACCESO DE PRUEBA -->
-    <form method="POST" action="{% url 'demo' %}" class="mt-4 pt-4" style="border-top: 1px solid rgba(255, 255, 255, 0.25);">
-        {% csrf_token %}
+    <div class="mt-4 pt-4" style="border-top: 1px solid rgba(255, 255, 255, 0.25);">
         <p class="text-white small mb-2">¿Solo quieres echar un vistazo?</p>
-        <button type="submit" class="btn btn-outline-light fw-bold w-100 py-2" style="border-radius: 10px;">
-            <i class="fa-solid fa-eye me-2"></i>Entrar con datos de prueba
-        </button>
-        <p class="text-white mt-2 mb-0" style="font-size: 12px; opacity: 0.8;">Sin registro. Empresa inventada que se borra en 24 horas.</p>
-    </form>
+        <a href="{% url 'demo' %}" class="btn btn-outline-light fw-bold w-100 py-2" style="border-radius: 10px;">
+            <i class="fa-solid fa-eye me-2"></i>Probar la demo
+        </a>
+    </div>
+    {% endif %}
 </div>
 {% endblock %}
