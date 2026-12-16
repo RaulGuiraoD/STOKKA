@@ -108,3 +108,9 @@ class DemoTests(TestCase):
         self.client.post(reverse('empresa'), {'accion': 'toggle_renovacion'})
         real.refresh_from_db()
         self.assertFalse(real.renovacion_automatica)
+
+    def test_los_avisos_no_ejecutan_html(self):
+        self.entrar()
+        respuesta = self.client.get(reverse('buscador_global'), {'q': '<img src=x onerror=alert(1)>'}, follow=True)
+        self.assertNotContains(respuesta, '<img src=x')
+        self.assertContains(respuesta, '&lt;img src=x')
