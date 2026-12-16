@@ -50,6 +50,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'inventario.middleware.PlanActivoMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'inventario.middleware.DemoMiddleware',  # Después de messages: lo usa para avisar
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
  

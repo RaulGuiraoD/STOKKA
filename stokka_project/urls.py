@@ -32,6 +32,7 @@ urlpatterns = [
 
     # --- AUTENTICACIÓN ---
     path('login/', views.login_view, name='login'),
+    path('demo/', views.demo_view, name='demo'),
     path('seleccionar-empresa/', views.seleccionar_empresa, name='seleccionar_empresa'), 
     path('registro/', views.registro_bienvenida_view, name='registro'),
     path('registro/usuario/', views.registro_usuario_view, name='registro_usuario'),

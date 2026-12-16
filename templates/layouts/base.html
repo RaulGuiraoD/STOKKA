@@ -166,6 +166,12 @@
 
         <main class="dashboard-content flex-grow-1">
             <div class="container-fluid p-3 p-md-4">
+                {% if empresa.es_demo %}
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 mb-3 px-3 py-2 bg-white border rounded-3 small">
+                    <span><i class="fa-solid fa-flask me-2 text-stokka"></i><strong>Estás en la demo.</strong> Los datos son inventados y solo los ves tú. Puedes tocar lo que quieras: se borra en 24 horas.</span>
+                    <a href="{% url 'logout' %}" class="fw-bold text-stokka">Salir de la demo</a>
+                </div>
+                {% endif %}
                 <div id="container-mensajes" class="mb-4">
                     {% if messages %}
                     {% for message in messages %}

@@ -21,6 +21,8 @@ class Empresa(models.Model):
     plan_activo    = models.BooleanField(default=False)
     cif            = models.CharField(max_length=20, blank=True, null=True, verbose_name="CIF/NIF")
     telefono       = models.CharField(max_length=20, blank=True, null=True, verbose_name="Teléfono")
+    # Empresa de prueba creada por el acceso demo: se borra sola a las 24 horas
+    es_demo        = models.BooleanField(default=False, editable=False)
 
     # Suscripción
     renovacion_automatica  = models.BooleanField(default=True)

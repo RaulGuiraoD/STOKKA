@@ -67,5 +67,15 @@
             Registrarme / Registrar Empresa
         </a>
     </form>
+
+    <!-- ACCESO DE PRUEBA -->
+    <form method="POST" action="{% url 'demo' %}" class="mt-4 pt-4" style="border-top: 1px solid rgba(255, 255, 255, 0.25);">
+        {% csrf_token %}
+        <p class="text-white small mb-2">¿Solo quieres echar un vistazo?</p>
+        <button type="submit" class="btn btn-outline-light fw-bold w-100 py-2" style="border-radius: 10px;">
+            <i class="fa-solid fa-eye me-2"></i>Entrar con datos de prueba
+        </button>
+        <p class="text-white mt-2 mb-0" style="font-size: 12px; opacity: 0.8;">Sin registro. Empresa inventada que se borra en 24 horas.</p>
+    </form>
 </div>
 {% endblock %}

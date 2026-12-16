@@ -32,6 +32,7 @@ from .models import Perfil, Producto, Usuario, HistorialMovimiento, Empresa, Mem
 from datetime import date, timedelta, datetime
 from django.conf import settings as django_settings
 from inventario.forms import validar_password_segura
+from .demo import crear_demo
 
 User = get_user_model()
 
@@ -509,6 +510,25 @@ def login_view(request):
         return render(request, 'registration/login.html')
 
     return render(request, 'registration/login.html')
+
+def demo_view(request):
+    """
+    Acceso de prueba, sin registro ni contraseña.
+    La empresa solo se crea por POST: el GET muestra una página que envía el
+    formulario sola, para que los buscadores no creen empresas al pasar.
+    """
+    if request.user.is_authenticated:
+        return redirect('seleccionar_empresa')
+
+    if request.method == 'POST':
+        usuario, empresa = crear_demo()
+        login(request, usuario, backend='django.contrib.auth.backends.ModelBackend')
+        request.session.set_expiry(0)
+        request.session['empresa_activa_id'] = empresa.id
+        return redirect('index')
+
+    return render(request, 'registration/demo.html')
+
 
 def logout_view(request):
     # Limpiamos también la empresa activa de la sesión
